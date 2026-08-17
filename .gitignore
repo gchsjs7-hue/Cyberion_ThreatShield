@@ -1,0 +1,17 @@
+# Raw telemetry datasets
+data/raw/
+
+# Processed/generated datasets
+data/processed/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Editor temporary files
+*.save
+*.swp
+*~
+
