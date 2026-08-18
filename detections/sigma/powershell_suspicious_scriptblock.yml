@@ -1,0 +1,31 @@
+title: Suspicious PowerShell Script Block
+id: 7f6b7f4e-5e6a-4f6d-9c9c-000000000001
+status: experimental
+description: Detects suspicious PowerShell script block content using keywords associated with encoded or obfuscated execution.
+author: Cyberion ThreatShield
+date: 2026-08-17
+
+logsource:
+    product: windows
+    service: powershell
+
+detection:
+    selection:
+        EventID: 4104
+    suspicious_content:
+        ScriptBlockText|contains:
+            - 'EncodedCommand'
+            - 'FromBase64String'
+            - 'Invoke-Expression'
+            - 'IEX'
+    condition: selection and suspicious_content
+
+falsepositives:
+    - Legitimate administrative PowerShell scripts
+    - Security testing and automation
+
+level: medium
+
+tags:
+    - attack.execution
+    - attack.t1059.001
