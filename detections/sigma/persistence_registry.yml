@@ -1,0 +1,37 @@
+title: Suspicious Registry Persistence Activity
+id: 9c8f3e21-2a7d-4b6e-91c2-000000000002
+status: experimental
+description: Detects suspicious Windows Registry modifications associated with persistence mechanisms.
+author: Cyberion ThreatShield
+date: 2026-08-24
+
+logsource:
+    product: windows
+    service: sysmon
+
+detection:
+    selection:
+        EventID: 13
+
+    suspicious_registry:
+        TargetObject|contains:
+            - '\CurrentVersion\Run'
+            - '\CurrentVersion\RunOnce'
+            - '\Winlogon'
+            - '\Image File Execution Options'
+            - '\SilentProcessExit'
+            - '\Services\'
+
+    condition: selection and suspicious_registry
+
+falsepositives:
+    - Legitimate software installation
+    - Legitimate application updates
+    - System administration activity
+
+level: high
+
+tags:
+    - attack.persistence
+    - attack.t1547
+    - attack.t1547.001
