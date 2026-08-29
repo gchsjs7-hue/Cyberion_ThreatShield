@@ -7,10 +7,29 @@ Detection Engineer / Threat Hunter
 Build and validate a documented detection library and threat-hunting methodology using publicly available security telemetry.
 
 ## Dataset
-To be selected.
+EVTX-ATTACK-SAMPLES was selected as the primary telemetry dataset.
+The dataset contains Windows Event Log (EVTX) samples representing
+realistic attack and defensive-evasion activity.
+
+The parsed telemetry was consolidated into:
+
+data/raw/EVTX-ATTACK-SAMPLES/evtx_data.csv
+
+The dataset is used for detection development, threat hunting,
+validation, and evidence-based analysis.
 
 ## Log Sources
-To be documented after dataset selection.
+The project primarily analyzes Windows security telemetry, including:
+
+- Sysmon Event ID 1 — Process Creation
+- Sysmon Event ID 10 — Process Access
+- Sysmon Event ID 12 — Registry Object Added/Deleted
+- Sysmon Event ID 13 — Registry Value Set
+- Windows Security Event ID 1102 — Security Event Log Cleared
+- PowerShell Script Block Logging Event ID 4104
+
+These events are mapped to relevant MITRE ATT&CK techniques
+and used as evidence for detection validation.
 
 ## Detection Format
 Sigma
