@@ -1,0 +1,27 @@
+title: Windows Security Event Log Cleared
+id: 3a7e4c91-6b25-4d88-a3f1-000000000003
+status: experimental
+description: Detects Windows Security event log clearing activity using Event ID 1102.
+author: Cyberion ThreatShield
+date: 2026-08-24
+
+logsource:
+    product: windows
+    service: security
+
+detection:
+    selection:
+        EventID: 1102
+
+    condition: selection
+
+falsepositives:
+    - Authorized administrative log maintenance
+    - Security testing activities
+
+level: high
+
+tags:
+    - attack.defense_evasion
+    - attack.t1070
+    - attack.t1070.001
