@@ -1,0 +1,33 @@
+title: PowerShell Policy and Script Block Logging Evasion
+id: 8c4d7a21-5e93-4f62-a8b1-000000000005
+status: experimental
+description: Detects registry modifications associated with PowerShell execution policy changes or Script Block Logging being disabled.
+author: Cyberion ThreatShield
+date: 2026-08-29
+
+logsource:
+    product: windows
+    category: registry_set
+
+detection:
+    selection:
+        EventID:
+            - 12
+            - 13
+    suspicious_target:
+        TargetObject|contains:
+            - 'PowerShell'
+            - 'ScriptBlockLogging'
+            - 'ExecutionPolicy'
+    condition: selection and suspicious_target
+
+falsepositives:
+    - Authorized PowerShell configuration changes
+    - Enterprise security policy management
+    - Security testing
+
+level: high
+
+tags:
+    - attack.defense_evasion
+    - attack.t1562.001
