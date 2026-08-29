@@ -1,28 +1,30 @@
-# Cyberion ThreatShield — Initial ATT&CK Technique Matrix
+# Cyberion ThreatShield — ATT&CK Technique Matrix
 
 ## Purpose
 
-This matrix defines the first five ATT&CK techniques selected for
-detection-engineering development based on telemetry represented in the
-EVTX-ATTACK-SAMPLES dataset.
+This matrix maps the detection rules developed in Cyberion ThreatShield
+to relevant MITRE ATT&CK techniques based on telemetry represented in
+the EVTX-ATTACK-SAMPLES dataset.
 
-| Technique | ATT&CK ID | Dataset Tactic | Evidence Sample |
-|---|---|---|---|
-| PowerShell | T1059.001 | Execution | babyshark_mimikatz_powershell.evtx |
-| Remote Services: RDP | T1021.001 | Lateral Movement / Command and Control | DE_RDP_Tunneling_4624.evtx |
-| OS Credential Dumping | T1003 | Credential Access | babyshark_mimikatz_powershell.evtx |
-| Clear Windows Event Logs | T1070.001 | Defense Evasion | DE_104_system_log_cleared.evtx |
-| Account Discovery | T1087 | Discovery | discovery_local_user_or_group_windows_security_4799_4798.evtx |
+| Detection | Technique | ATT&CK ID | Tactic | Evidence |
+|---|---|---|---|---|
+| Suspicious PowerShell Script Block | PowerShell | T1059.001 | Execution | Event ID 4104 |
+| Suspicious Process Creation | Command and Scripting / Process Execution | T1059 | Execution | Event ID 1 |
+| Suspicious LSASS Process Access | OS Credential Dumping | T1003 | Credential Access | Event ID 10 |
+| Registry Persistence | Boot or Logon Autostart Execution | T1547 | Persistence | Event ID 13 |
+| Windows Security Event Log Cleared | Clear Windows Event Logs | T1070.001 | Defense Evasion | Event ID 1102 |
+| Suspicious File Hiding via Attrib | Hide Artifacts | T1564 | Defense Evasion | Event ID 1 |
+| PowerShell Policy and Script Block Logging Evasion | Impair Defenses | T1562.001 | Defense Evasion | Event IDs 12/13 |
 
 ## Selection Criteria
 
-The techniques were selected because the dataset contains telemetry samples
-whose filenames and tactic classifications directly correspond to these
-attack behaviors.
+The techniques were selected because the dataset contains telemetry
+representing the corresponding attack behaviors and provides sufficient
+fields for detection development and validation.
 
 ## Detection Engineering Goal
 
-For each technique, the project will later develop:
+For each mapped technique, the project provides:
 
 1. A Sigma detection rule
 2. Required telemetry fields
@@ -35,5 +37,5 @@ For each technique, the project will later develop:
 
 A detection must be validated against available dataset telemetry before
 being considered successful. The presence of a technique in the ATT&CK
-matrix does not by itself prove that every required field is available in
-every event.
+matrix does not by itself prove that every required field is available
+in every event.
